@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="002-load-inventory-data" author="koerber">
+        <loadData file="db/changelog/data/inventory.csv" tableName="inventory_batch">
+            <column name="id" type="NUMERIC" header="batch_id"/>
+            <column name="product_id" type="NUMERIC" header="product_id"/>
+            <column name="product_name" type="STRING" header="product_name"/>
+            <column name="quantity" type="NUMERIC" header="quantity"/>
+            <column name="expiry_date" type="DATE" header="expiry_date"/>
+        </loadData>
+    </changeSet>
+</databaseChangeLog>
